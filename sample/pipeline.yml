@@ -1,0 +1,29 @@
+name: sales-report
+description: "売上データを加工して地域別サマリーを出力する"
+
+steps:
+  - type: read_csv
+    params:
+      path: sample/sales.csv
+
+  - type: add_column
+    params:
+      name: revenue
+      expression: "quantity * unit_price * (1 - discount)"
+
+  - type: filter_rows
+    params:
+      condition: "revenue > 5000"
+
+  - type: select_columns
+    params:
+      columns: [date, region, product, quantity, revenue]
+
+  - type: sort
+    params:
+      by: revenue
+      ascending: false
+
+  - type: write_csv
+    params:
+      path: output/sales_report.csv
